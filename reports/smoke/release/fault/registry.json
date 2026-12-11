@@ -1,0 +1,25 @@
+{
+  "active": "v1",
+  "previous": null,
+  "candidate": null,
+  "history": [
+    {
+      "at": 0,
+      "action": "set_active",
+      "version": "v1",
+      "reason": "production before rehearsal"
+    },
+    {
+      "at": 0,
+      "action": "start_candidate",
+      "version": "v2f",
+      "reason": "shadow start"
+    },
+    {
+      "at": 2400,
+      "action": "rollback",
+      "version": "v1",
+      "reason": "error_rate in 2 consecutive windows"
+    }
+  ]
+}

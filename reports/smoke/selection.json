@@ -1,0 +1,24 @@
+{
+  "chosen_name": "hgb_1",
+  "chosen_version": "v2",
+  "serving_version": "v2f",
+  "production_version": "v1",
+  "rule": "max valid NDCG@10, then lowest complexity within tie_tolerance and model_call_budget_ms",
+  "best_valid_ndcg10": 0.8518297132994771,
+  "compare_on_test": {
+    "rule": "v1",
+    "hgb_1": "v2"
+  },
+  "calibration_models": [
+    "hgb_1"
+  ],
+  "optimize": {
+    "method": "identity_alias",
+    "before": "v2",
+    "after": "v2f",
+    "max_abs_logit_diff": 0.0,
+    "limit": 1e-09,
+    "quality_ok": true,
+    "note": "fold applies only to logistic; serving alias keeps the chosen model"
+  }
+}

@@ -1,0 +1,37 @@
+[features]
+history_window_s = 604800          # item counters over the last 7 days
+snapshot_period_s = 3600           # feature store publishes a snapshot every hour
+ctr_smoothing = 20.0               # pseudo-impressions at the train CTR prior
+
+[protocol]
+ndcg_k = 10
+fixed_position = 1                 # ranking scores every candidate at the same position
+tie_tolerance = 0.002              # simplest model within this NDCG of the best wins
+model_call_budget_ms = 20.0        # p95 of one 500-candidate call, share of the 50 ms budget
+bootstrap_reps = 1000
+calibration_bins = 10
+
+[models.logistic]
+C = 1.0
+max_iter = 2000
+
+[models.hgb]
+# Position enters additively (own interaction group) so the fixed ranking position does not
+# reorder candidates; monotone in text_sim, cat_match, popularity, CTR and decreasing in position.
+interaction_cst = [["cat_match", "text_sim", "popularity", "item_ctr_7d", "item_log_imps_7d", "query_category_code"], ["log_position"]]
+monotonic_cst = { cat_match = 1, text_sim = 1, popularity = 1, item_ctr_7d = 1, log_position = -1 }
+# small grid, chosen on valid_select only
+grid = [
+  { max_iter = 150, learning_rate = 0.1, max_leaf_nodes = 31, min_samples_leaf = 40 },
+  { max_iter = 300, learning_rate = 0.05, max_leaf_nodes = 31, min_samples_leaf = 40 },
+  { max_iter = 300, learning_rate = 0.1, max_leaf_nodes = 63, min_samples_leaf = 40 },
+]
+
+[slices]
+# fixed before the test period is opened
+rare_query_max_train_count = 2     # query text seen at most twice in train
+low_match_max_share = 0.10         # at most 10% same-category candidates
+
+[optimize]
+# runtime change for the linear model: scaler and coefficients folded into one numpy dot
+max_abs_logit_diff = 1e-9          # on valid_select candidates, else the optimized bundle is rejected

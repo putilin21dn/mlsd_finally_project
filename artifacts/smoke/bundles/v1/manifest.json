@@ -1,0 +1,28 @@
+{
+  "version": "v1",
+  "model_name": "rule",
+  "params": {},
+  "features_version": "2443f2b51e68",
+  "feature_names": [
+    "cat_match",
+    "text_sim",
+    "popularity",
+    "item_ctr_7d",
+    "item_log_imps_7d",
+    "log_position",
+    "query_category_code"
+  ],
+  "snapshot_schema": [
+    "category",
+    "popularity",
+    "imps_7d",
+    "clicks_7d"
+  ],
+  "data_version": "aea7f4a9331d62bc",
+  "code_version": "1234288db7e80537",
+  "calibrator": null,
+  "files": {
+    "model.pkl": "dc35433501e6711192928bc07b3bcc9d3a1161e07392eb448477964ccadd2589"
+  },
+  "valid_ndcg10": 0.8441150596965432
+}

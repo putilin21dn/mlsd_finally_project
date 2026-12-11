@@ -1,0 +1,22 @@
+[service]
+bundle = "v2f"                     # served bundle in artifacts/<profile>/bundles
+snapshot = "test_start"            # feature snapshot in artifacts/<profile>/features
+feature_timeout_ms = 15            # feature store call; on timeout -> text_sim order, degraded
+max_in_flight = 64                 # requests inside the handler; above -> 503 overloaded
+max_candidates = 500
+latency_budget_ms = 50             # p95, request parsing + features + transform + model + JSON
+
+[load]
+# open-loop load against uvicorn on this laptop; payloads are test-period queries
+payload_queries = 300
+warmup_s = 5
+measure_s = 20
+sweep_rps = [25, 50, 100, 150, 200, 250, 300]
+sweep_workers = [1, 4]
+compare_rps = 100                  # before/after optimization at the same load
+compare_repeats = 3
+model_call_warmup = 50
+model_call_reps = 500
+model_call_repeats = 5
+target_rps = 2000
+capacity_headroom = 0.7            # plan for 70% of the measured stable rate per worker

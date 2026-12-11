@@ -1,0 +1,58 @@
+{
+  "contract_incident": {
+    "signal": "error_rate",
+    "window": 3,
+    "detail": "422=354 5xx=0 by_client={'ios': 354}",
+    "requests_since_break_until_signal": 1199,
+    "broken_requests_until_signal": 354,
+    "rejected_total": 354,
+    "clients": {
+      "ios": 354
+    },
+    "stable_rejects_same_payloads": "354/354",
+    "action": "no model rollback: stable version rejects the same payloads; 422 to the client, client keeps text_sim order; ticket to the ios client owner",
+    "error_rate_after": 0.0
+  },
+  "composition_change": {
+    "signal": "drift_confirmed",
+    "window": 7,
+    "detail": "{'psi_category': 0.32, 'psi_query_freq': 0.788}",
+    "requests_since_change_until_signal": 2372,
+    "data_checks_in_window": {
+      "error_rate": 0.0,
+      "degraded_rate": 0.0,
+      "unknown_items_per_request": 0.0,
+      "unknown_category_rate": 0.027918781725888325
+    },
+    "quality_mature_before": {
+      "all": 3.104782928623988,
+      "head": 3.111206896551724,
+      "torso": 3.1097099621689788,
+      "rare": 3.133720930232558,
+      "unseen": 3.0252225519287834
+    },
+    "quality_mature_after": {
+      "all": 3.091159840022066,
+      "head": 3.110460251046025,
+      "torso": 3.0964705882352943,
+      "rare": 3.140072202166065,
+      "unseen": 3.0530973451327434
+    },
+    "unknown_category_after": {
+      "known": {
+        "n": 7070,
+        "clicks10": 3.0902404526166904,
+        "hidden_ndcg10": 0.8614389438630916
+      },
+      "unknown": {
+        "n": 181,
+        "clicks10": 3.1270718232044197,
+        "hidden_ndcg10": 0.8420397650557521
+      }
+    },
+    "action": "no rollback, no retrain on drift alone: contracts clean; wait for closed cohorts and compare by slice"
+  },
+  "replay_end_s": 7200,
+  "cohorts_ready_at_end": 7,
+  "cohorts_total": 12
+}

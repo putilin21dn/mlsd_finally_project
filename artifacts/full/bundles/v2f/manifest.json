@@ -1,0 +1,34 @@
+{
+  "version": "v2f",
+  "model_name": "logistic_folded",
+  "params": {
+    "C": 1.0,
+    "max_iter": 2000
+  },
+  "features_version": "0eb26e5339ce",
+  "feature_names": [
+    "cat_match",
+    "text_sim",
+    "popularity",
+    "item_ctr_7d",
+    "item_log_imps_7d",
+    "log_position",
+    "query_category_code"
+  ],
+  "snapshot_schema": [
+    "category",
+    "popularity",
+    "imps_7d",
+    "clicks_7d"
+  ],
+  "data_version": "9a88152b70a36abd",
+  "code_version": "b19982e444b08365",
+  "calibrator": {
+    "a": 1.0042552523339643,
+    "b": 0.024888553513647986
+  },
+  "files": {
+    "model.pkl": "cf49725eacf4726ce46547e53bb07434c1ba836707f991895f06f7fbe9b1a99a"
+  },
+  "valid_ndcg10": 0.8797589003352757
+}

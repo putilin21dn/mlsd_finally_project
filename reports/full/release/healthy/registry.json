@@ -1,0 +1,25 @@
+{
+  "active": "v2f",
+  "previous": "v1",
+  "candidate": null,
+  "history": [
+    {
+      "at": 0,
+      "action": "set_active",
+      "version": "v1",
+      "reason": "production before rehearsal"
+    },
+    {
+      "at": 0,
+      "action": "start_candidate",
+      "version": "v2f",
+      "reason": "shadow start"
+    },
+    {
+      "at": 3600,
+      "action": "set_active",
+      "version": "v2f",
+      "reason": "canary complete"
+    }
+  ]
+}

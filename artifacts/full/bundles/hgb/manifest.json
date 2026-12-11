@@ -1,0 +1,36 @@
+{
+  "version": "hgb",
+  "model_name": "hgb_0",
+  "params": {
+    "max_iter": 150,
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 40
+  },
+  "features_version": "0eb26e5339ce",
+  "feature_names": [
+    "cat_match",
+    "text_sim",
+    "popularity",
+    "item_ctr_7d",
+    "item_log_imps_7d",
+    "log_position",
+    "query_category_code"
+  ],
+  "snapshot_schema": [
+    "category",
+    "popularity",
+    "imps_7d",
+    "clicks_7d"
+  ],
+  "data_version": "9a88152b70a36abd",
+  "code_version": "b19982e444b08365",
+  "calibrator": {
+    "a": 0.9543395607447882,
+    "b": -0.03999165282004949
+  },
+  "files": {
+    "model.pkl": "da9eed73c8604848ae65bfffa61e3a39e3c7d3e2a739272b5c8e04350a532063"
+  },
+  "valid_ndcg10": 0.8737836929844711
+}

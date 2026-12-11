@@ -1,0 +1,107 @@
+{
+  "machine": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "python": "3.12.11",
+    "omp_num_threads": 1
+  },
+  "settings": {
+    "payload_queries": 300,
+    "warmup_s": 5,
+    "measure_s": 20,
+    "sweep_rps": [
+      25,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300
+    ],
+    "sweep_workers": [
+      1,
+      4
+    ],
+    "compare_rps": 100,
+    "compare_repeats": 3,
+    "model_call_warmup": 50,
+    "model_call_reps": 500,
+    "model_call_repeats": 5,
+    "target_rps": 2000,
+    "capacity_headroom": 0.7
+  },
+  "model_call": {
+    "v2": {
+      "n": 2500,
+      "median_ms": 0.75075,
+      "p95_ms": 0.8729645999999994,
+      "max_ms": 21.745458,
+      "repeat_medians_ms": [
+        0.7493125,
+        0.750208,
+        0.7531875,
+        0.7471665,
+        0.753479
+      ]
+    },
+    "v2f": {
+      "n": 2500,
+      "median_ms": 0.07575,
+      "p95_ms": 0.08233605,
+      "max_ms": 0.146083,
+      "repeat_medians_ms": [
+        0.075625,
+        0.075792,
+        0.075708,
+        0.075875,
+        0.075833
+      ]
+    }
+  },
+  "memory": {
+    "v2": {
+      "model_pkl_bytes": 3295,
+      "peak_rss_mb": 198.421875,
+      "rss_growth_mb": 1.796875
+    },
+    "v2f": {
+      "model_pkl_bytes": 1242,
+      "peak_rss_mb": 198.296875,
+      "rss_growth_mb": 1.65625
+    }
+  },
+  "service_compare": {
+    "v2": {
+      "client_p50_ms": 3.900728654116392,
+      "client_p95_ms": 4.2830826714634895,
+      "server_p50_ms": 2.241,
+      "server_p95_ms": 2.415
+    },
+    "v2f": {
+      "client_p50_ms": 3.3996878191828728,
+      "client_p95_ms": 3.9947079494595528,
+      "server_p50_ms": 1.2105000000000001,
+      "server_p95_ms": 1.48
+    }
+  },
+  "quality": {
+    "method": "folded_linear",
+    "before": "v2",
+    "after": "v2f",
+    "max_abs_logit_diff": 1.3322676295501878e-15,
+    "limit": 1e-09,
+    "quality_ok": true
+  },
+  "capacity": {
+    "budget_p95_ms": 50,
+    "stable_rps_by_workers": {
+      "1": 300.0,
+      "4": 300.0
+    },
+    "first_unstable": {},
+    "target_rps": 2000,
+    "headroom": 0.7,
+    "workers_needed_for_target": 10
+  }
+}

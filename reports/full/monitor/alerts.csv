@@ -1,0 +1,8 @@
+window,signal,value,detail
+3,error_rate,0.29524603836530444,422=354 5xx=0 by_client={'ios': 354}
+6,drift_candidate,0.8232966921908123,"{'psi_category': 0.366, 'psi_query_freq': 0.823}"
+7,drift_confirmed,0.7879251073149662,"{'psi_category': 0.32, 'psi_query_freq': 0.788}"
+8,drift_confirmed,0.7356411529536075,"{'psi_category': 0.295, 'psi_query_freq': 0.736}"
+9,drift_confirmed,0.7537921344245946,"{'psi_category': 0.303, 'psi_query_freq': 0.754}"
+10,drift_confirmed,0.7484953289095841,"{'psi_category': 0.297, 'psi_query_freq': 0.748}"
+11,drift_confirmed,0.7857179418196438,"{'psi_category': 0.277, 'psi_query_freq': 0.786}"

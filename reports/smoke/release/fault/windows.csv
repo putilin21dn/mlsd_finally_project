@@ -1,0 +1,7 @@
+window,from_min,to_min,state,share,requests,stable,stable_n,stable_err,stable_p95_ms,candidate,cand_n,cand_5xx,cand_err,cand_p95_ms,shadow_top10_overlap,action,reasons,next_share
+0,0,10,shadow,0.0,1176,v1,1176,0.0,0.529125,v2f,1176.0,0.0,0.0,0.619958,0.7858843537414967,start_canary,shadow_clean,0.25
+1,10,20,canary,0.25,1147,v1,862,0.0,0.531959,v2f,285.0,0.0,0.0,0.641833,,hold,need_more_clean_windows,0.25
+2,20,30,canary,0.25,1250,v1,953,0.0,0.534709,v2f,297.0,5.0,0.016835016835016835,0.622917,,hold,watch_error_rate,0.25
+3,30,40,canary,0.25,1209,v1,944,0.0,0.533584,v2f,265.0,12.0,0.045283018867924525,0.622666,,rollback,error_rate,0.0
+4,40,50,rolled_back,0.0,1229,v1,1229,0.0,0.53325,,,,,,,hold,recovery_check,0.0
+5,50,60,rolled_back,0.0,1229,v1,1229,0.0,0.529709,,,,,,,recovered,stable_within_limits,0.0

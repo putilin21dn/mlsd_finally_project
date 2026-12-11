@@ -1,0 +1,92 @@
+{
+  "machine": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 8,
+    "python": "3.12.11",
+    "omp_num_threads": 1
+  },
+  "settings": {
+    "payload_queries": 30,
+    "warmup_s": 1,
+    "measure_s": 2,
+    "sweep_rps": [
+      20,
+      40
+    ],
+    "sweep_workers": [
+      1
+    ],
+    "compare_rps": 20,
+    "compare_repeats": 1,
+    "model_call_warmup": 50,
+    "model_call_reps": 50,
+    "model_call_repeats": 1,
+    "target_rps": 2000,
+    "capacity_headroom": 0.7
+  },
+  "model_call": {
+    "v2": {
+      "n": 50,
+      "median_ms": 5.5614165,
+      "p95_ms": 5.65926235,
+      "max_ms": 5.673958,
+      "repeat_medians_ms": [
+        5.5614165
+      ]
+    },
+    "v2f": {
+      "n": 50,
+      "median_ms": 0.075375,
+      "p95_ms": 0.07649969999999999,
+      "max_ms": 0.096417,
+      "repeat_medians_ms": [
+        0.075375
+      ]
+    }
+  },
+  "memory": {
+    "v2": {
+      "model_pkl_bytes": 968159,
+      "peak_rss_mb": 200.578125,
+      "rss_growth_mb": 3.828125
+    },
+    "v2f": {
+      "model_pkl_bytes": 1202,
+      "peak_rss_mb": 197.59375,
+      "rss_growth_mb": 1.0625
+    }
+  },
+  "service_compare": {
+    "v2": {
+      "client_p50_ms": 14.044583309441805,
+      "client_p95_ms": 15.669540502130985,
+      "server_p50_ms": 12.0105,
+      "server_p95_ms": 13.442
+    },
+    "v2f": {
+      "client_p50_ms": 7.779083214700222,
+      "client_p95_ms": 8.858541958034039,
+      "server_p50_ms": 2.3795,
+      "server_p95_ms": 2.571
+    }
+  },
+  "quality": {
+    "method": "folded_linear",
+    "before": "v2",
+    "after": "v2f",
+    "max_abs_logit_diff": NaN,
+    "limit": 1e-09,
+    "quality_ok": false
+  },
+  "capacity": {
+    "budget_p95_ms": 50,
+    "stable_rps_by_workers": {
+      "1": 40.0
+    },
+    "first_unstable": {},
+    "target_rps": 2000,
+    "headroom": 0.7,
+    "workers_needed_for_target": 72
+  }
+}

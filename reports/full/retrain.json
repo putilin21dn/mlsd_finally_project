@@ -1,0 +1,106 @@
+{
+  "windows": {
+    "train": [
+      0,
+      1641600
+    ],
+    "calib": [
+      1641600,
+      1728000
+    ],
+    "check": [
+      1728000,
+      1814400
+    ]
+  },
+  "rows": {
+    "train": 227660,
+    "train_clicks": 39880,
+    "calib": 11520,
+    "check": 11500,
+    "check_clicks": 2019,
+    "immature_excluded": {
+      "train": 340,
+      "calib": 480,
+      "check": 500
+    }
+  },
+  "evaluated_on": "replay queries 14400 x 500, hidden relevance (simulation only)",
+  "ndcg": {
+    "all": {
+      "diff": 2.2683797354141304e-05,
+      "ci_low": -7.34043532739363e-05,
+      "ci_high": 0.00012833189504735492,
+      "n_queries": 14400,
+      "reps": 1000,
+      "candidate": 0.8698669247601919,
+      "current": 0.8698442409628377
+    },
+    "rare_or_unseen": {
+      "diff": -6.695597567251043e-05,
+      "ci_low": -0.00025331126666135607,
+      "ci_high": 0.00011196290562049005,
+      "n_queries": 5864,
+      "reps": 1000,
+      "candidate": 0.8493659349566622,
+      "current": 0.8494328909323345
+    },
+    "head": {
+      "diff": 8.09476873476786e-05,
+      "ci_low": -6.269783704240788e-05,
+      "ci_high": 0.00022201328712886825,
+      "n_queries": 7278,
+      "reps": 1000,
+      "candidate": 0.8852421988034108,
+      "current": 0.885161251116063
+    },
+    "new_category": {
+      "diff": 0.0006503210200224653,
+      "ci_low": -0.00016975585449785594,
+      "ci_high": 0.0014614536269863879,
+      "n_queries": 181,
+      "reps": 1000,
+      "candidate": 0.8428743612565259,
+      "current": 0.8422240402365034
+    }
+  },
+  "calibration": {
+    "n": 11500,
+    "clicks": 2019,
+    "brier": 0.1251841703222637,
+    "log_loss": 0.4047414022147853,
+    "ece": 0.01135063571874424,
+    "mean_pred": 0.17831479240588008,
+    "click_rate": 0.17556521739130435
+  },
+  "model_call": {
+    "n": 200,
+    "median_ms": 0.0672295,
+    "p95_ms": 0.08697949999999997,
+    "max_ms": 0.119042
+  },
+  "replay_p95_ms": 0.6611045,
+  "knows_new_category": false,
+  "failed_checks": [],
+  "decision": "v3 goes to shadow; v2f keeps serving until canary completes",
+  "registry": {
+    "active": "v2f",
+    "previous": null,
+    "candidate": "v3",
+    "history": [
+      {
+        "at": null,
+        "action": "set_active",
+        "version": "v2f",
+        "reason": "serving before retrain"
+      },
+      {
+        "at": null,
+        "action": "start_candidate",
+        "version": "v3",
+        "reason": "passed offline and service gates -> shadow"
+      }
+    ]
+  },
+  "seconds": 6.304720541462302
+}

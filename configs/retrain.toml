@@ -1,0 +1,12 @@
+[retrain]
+current = "v2f"                    # serving bundle
+candidate = "v3"
+# windows end at the replay start; the replay queries are later than every training label
+calib_days = 1                     # Platt calibrator
+check_days = 1                     # calibration gate, mature impressions only
+min_ndcg_ci_low = -0.002           # non-inferiority on replay queries, bootstrap over queries
+min_slice_diff = -0.01             # point difference on every slice
+max_ece = 0.02
+model_call_budget_ms = 20.0
+max_replay_p95_ms = 50.0
+replay_check_requests = 600

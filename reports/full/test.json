@@ -1,0 +1,53 @@
+{
+  "opened_after": "selection.json",
+  "test_queries": 1800,
+  "test_candidates": 900000,
+  "relevant_candidates_rel_ge_0_5": 112912,
+  "test_impressions_mature": 35500,
+  "test_impressions_immature_excluded": 500,
+  "test_clicks": 6193,
+  "slice_sizes": {
+    "all": 1800,
+    "rare_query": 383,
+    "head_query": 1417,
+    "low_match": 271
+  },
+  "calibration": {
+    "logistic_raw": {
+      "n": 35500,
+      "clicks": 6193,
+      "brier": 0.12461779059967192,
+      "log_loss": 0.403074159006053,
+      "ece": 0.007311680956545697,
+      "mean_pred": 0.176887611467905,
+      "click_rate": 0.1744507042253521
+    },
+    "logistic_platt": {
+      "n": 35500,
+      "clicks": 6193,
+      "brier": 0.12465254615865667,
+      "log_loss": 0.40315037547396454,
+      "ece": 0.007258570391662308,
+      "mean_pred": 0.17933412744867955,
+      "click_rate": 0.1744507042253521
+    },
+    "hgb_0_raw": {
+      "n": 35500,
+      "clicks": 6193,
+      "brier": 0.12453491623976148,
+      "log_loss": 0.403249676438959,
+      "ece": 0.004545965734142645,
+      "mean_pred": 0.17665687441287437,
+      "click_rate": 0.1744507042253521
+    },
+    "hgb_0_platt": {
+      "n": 35500,
+      "clicks": 6193,
+      "brier": 0.12451619637428116,
+      "log_loss": 0.40315598041030426,
+      "ece": 0.005509796583286468,
+      "mean_pred": 0.1793373693815024,
+      "click_rate": 0.1744507042253521
+    }
+  }
+}

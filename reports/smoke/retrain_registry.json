@@ -1,0 +1,13 @@
+{
+  "active": "v2f",
+  "previous": null,
+  "candidate": null,
+  "history": [
+    {
+      "at": null,
+      "action": "set_active",
+      "version": "v2f",
+      "reason": "serving before retrain"
+    }
+  ]
+}

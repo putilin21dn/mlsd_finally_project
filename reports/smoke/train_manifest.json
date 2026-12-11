@@ -1,0 +1,75 @@
+{
+  "profile": "smoke",
+  "seed": 2026,
+  "data_version": "aea7f4a9331d62bc",
+  "code_version": "1234288db7e80537",
+  "git_head": "72c018e-dirty",
+  "python": "3.12.11",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1"
+  },
+  "omp_num_threads": "1",
+  "bounds": {
+    "valid_start": 259200,
+    "calib_start": 345600,
+    "test_start": 432000,
+    "replay_start": 518400
+  },
+  "splits": {
+    "train": {
+      "start_ts": 0,
+      "end_ts": 259200,
+      "impressions": 4740,
+      "clicks": 802,
+      "queries": 237,
+      "immature_excluded": 60
+    },
+    "valid_select": {
+      "start_ts": 259200,
+      "end_ts": 345600,
+      "impressions": 1520,
+      "clicks": 255,
+      "queries": 76,
+      "immature_excluded": 80,
+      "ndcg_queries": 80
+    },
+    "valid_calib": {
+      "start_ts": 345600,
+      "end_ts": 432000,
+      "impressions": 1580,
+      "clicks": 241,
+      "queries": 79,
+      "immature_excluded": 20
+    }
+  },
+  "transformer": {
+    "categories": 37,
+    "ctr_prior": 0.16919831223628692,
+    "popularity_fill": 0.20076660811901093
+  },
+  "calibration_valid": {
+    "hgb_1": {
+      "valid_select_raw": {
+        "n": 1520,
+        "clicks": 255,
+        "brier": 0.12204019363836979,
+        "log_loss": 0.40950200898776973,
+        "ece": 0.03627253943642669,
+        "mean_pred": 0.16868446088656547,
+        "click_rate": 0.16776315789473684
+      },
+      "valid_select_platt": {
+        "n": 1520,
+        "clicks": 255,
+        "brier": 0.12214629742853017,
+        "log_loss": 0.40108893626908393,
+        "ece": 0.03292516185906387,
+        "mean_pred": 0.16227094837509018,
+        "click_rate": 0.16776315789473684
+      }
+    }
+  },
+  "total_train_s": 5.28154749982059
+}

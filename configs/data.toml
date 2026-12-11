@@ -1,0 +1,77 @@
+# Synthetic search-ranking stream. All times are integer seconds from `origin`.
+seed = 2026
+origin = "2026-03-02T00:00:00Z"
+
+[sizes.full]
+n_items = 30000
+n_categories = 40          # query categories 0..39 appear in train/valid/test
+n_query_texts = 4000
+n_users = 20000
+queries_per_day = 600
+train_days = 14
+valid_days = 4             # first half -> model selection, second half -> calibrator
+test_days = 3
+replay_minutes = 120
+replay_rps = 2.0
+
+[sizes.smoke]
+n_items = 3000
+n_categories = 40
+n_query_texts = 400
+n_users = 2000
+queries_per_day = 80
+train_days = 3
+valid_days = 2
+test_days = 1
+# 120 min × 2 rps fills 10-min release/monitor windows (≥1000 req) like the full stream.
+replay_minutes = 120
+replay_rps = 2.0
+
+[catalog]
+popularity_beta = [1.2, 4.0]       # observable catalog attribute in [0, 1]
+item_quality_sd = 0.7              # hidden per-item term of relevance
+category_bias_sd = 0.3             # hidden per-category term of relevance
+extra_category = 40                # items exist, queries appear only after replay drift
+
+[queries]
+zipf_a = 1.1                       # popularity of query texts
+match_share_beta = [2.0, 6.0]      # share of same-category candidates per query
+n_candidates = 500
+text_sim_match_beta = [4.0, 3.0]
+text_sim_other_beta = [1.5, 6.0]
+clients = ["web", "android", "ios"]
+client_p = [0.4, 0.3, 0.3]
+
+[relevance]
+# relevance = sigmoid(intercept + category_bias + w_cat*cat_match + w_text*text_sim
+#                     + w_cat_text*cat_match*text_sim + w_pop*popularity
+#                     + item_quality + eps),  eps ~ N(0, noise_sd(query))
+intercept = -4.0
+w_cat = 1.2
+w_text = 3.0
+w_cat_text = 1.5
+w_pop = 1.2
+noise_sd_head = 0.4                # most frequent query text
+noise_sd_tail = 1.0                # rarest query text, linear in Zipf rank
+
+[logging_policy]
+# production ranker that produced the logged impressions
+w_text = 1.0
+w_cat = 0.3
+noise_sd = 0.15
+shown = 20
+explore_share = 0.10               # queries that show 20 random candidates in random order
+
+[clicks]
+view_scale = 0.9                   # P(view | position k) = view_scale * k ** -view_power
+view_power = 0.6
+click_delay_mean_s = 240
+click_window_s = 1800              # click counts only within 30 minutes
+arrival_delay_max_s = 900          # event arrives up to 15 minutes later
+label_ready_s = 2700               # 30 + 15 minutes
+
+[replay]
+drift_start_minute = 60
+rare_text_share_after = 0.5        # share of queries drawn from the tail after drift
+rare_text_min_rank = 1000          # tail = query texts with Zipf rank >= this
+new_category_share_after = 0.05    # queries of `extra_category`

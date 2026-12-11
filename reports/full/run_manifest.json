@@ -1,0 +1,18 @@
+{
+  "profile": "full",
+  "code_version": "1234288db7e80537",
+  "git_head": "72c018e-dirty",
+  "data_checksums": {
+    "items.parquet": "d0af7b39725016af87f168dbee427abb09bd90576e5c113a018f2faea7358187",
+    "queries.parquet": "2087f45e0ed8044b7559361ad6943ec119c0c808d9dcf5a54a0d6972040e25e3",
+    "candidates.parquet": "d8a509c1b03a89e101cea8f79b85836dba5a4f46489ca7f996e43e1b55c88195",
+    "impressions.parquet": "f207d9a810c2fc48d26fbb837ca8a011dd90501e02966a13fffafb9df1027173",
+    "clicks.parquet": "17736912123cf1e712eff36038e45c39b8823d8518062ea7c48937a438271ab7",
+    "hidden/relevance.parquet": "01d8153380fcc95861bab4ca2cd85f11755b581fb75cccb6c72d4395eb7bbcf6",
+    "hidden/items.parquet": "90aa0285619b03aae63d7e4dff8276ebe40e1b39bd4002327999c1152b3d5dad",
+    "hidden/categories.parquet": "34a09569526dd25fea476a3bcc88a46730780c1c694d9873b1fc02b2be5cbd7e",
+    "hidden/queries.parquet": "6250599ee2b7efde5b2ed5498f4c5c31f05abcdd50308076c2066ca9f1903615",
+    "hidden/views.parquet": "7a510de28adce2293b3000430d4a3c8f3db25be03e192e74b2870e359783a4f8"
+  },
+  "seed": 2026
+}

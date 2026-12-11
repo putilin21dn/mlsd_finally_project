@@ -1,0 +1,28 @@
+[project]
+name = "mlsd-finally-project"
+version = "0.1.0"
+description = "MLSD final: search ranking service from synthetic stream to release and monitoring"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy==2.5.5",
+  "pandas==3.1.2",
+  "pyarrow==26.0.1",
+  "scikit-learn==1.9.1",
+  "scipy==1.18.1",
+  "fastapi==0.166.0",
+  "starlette==1.10.0",
+  "pydantic==2.14.4",
+  "httpx==0.29.0",
+  "uvicorn==0.56.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+  "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]

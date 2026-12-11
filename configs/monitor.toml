@@ -1,0 +1,19 @@
+[monitor]
+bundle = "v2f"                     # serving after the healthy rollout
+window_s = 600
+label_close_s = 2700               # 30 min click window + 15 min arrival delay
+psi_bins = 10
+psi_alert = 0.10                   # drift candidate
+psi_windows = 2                    # consecutive windows to confirm drift
+max_error_rate = 0.01
+max_degraded_rate = 0.05
+max_p95_ms = 50.0
+min_window_requests = 1000
+evaluate_at_extra_s = 2700         # keep the clock running after the last request to close cohorts
+
+[incident.contract]
+# known contract break: one client sends text_sim in percent
+client = "ios"
+start_minute = 30
+end_minute = 40
+text_sim_scale = 100.0

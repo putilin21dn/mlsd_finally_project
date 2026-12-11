@@ -1,0 +1,95 @@
+{
+  "profile": "full",
+  "seed": 2026,
+  "data_version": "9a88152b70a36abd",
+  "code_version": "b19982e444b08365",
+  "git_head": "72c018e-dirty",
+  "python": "3.12.11",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1"
+  },
+  "omp_num_threads": "1",
+  "bounds": {
+    "valid_start": 1209600,
+    "calib_start": 1382400,
+    "test_start": 1555200,
+    "replay_start": 1814400
+  },
+  "splits": {
+    "train": {
+      "start_ts": 0,
+      "end_ts": 1209600,
+      "impressions": 167560,
+      "clicks": 29340,
+      "queries": 8378,
+      "immature_excluded": 440
+    },
+    "valid_select": {
+      "start_ts": 1209600,
+      "end_ts": 1382400,
+      "impressions": 23740,
+      "clicks": 4144,
+      "queries": 1187,
+      "immature_excluded": 260,
+      "ndcg_queries": 1200
+    },
+    "valid_calib": {
+      "start_ts": 1382400,
+      "end_ts": 1555200,
+      "impressions": 23720,
+      "clicks": 4237,
+      "queries": 1186,
+      "immature_excluded": 280
+    }
+  },
+  "transformer": {
+    "categories": 40,
+    "ctr_prior": 0.1751014561947959,
+    "popularity_fill": 0.19246292114257812
+  },
+  "calibration_valid": {
+    "logistic": {
+      "valid_select_raw": {
+        "n": 23740,
+        "clicks": 4144,
+        "brier": 0.12474064039659025,
+        "log_loss": 0.40305386436063967,
+        "ece": 0.01005039775771439,
+        "mean_pred": 0.17548073479565604,
+        "click_rate": 0.17455770850884583
+      },
+      "valid_select_platt": {
+        "n": 23740,
+        "clicks": 4144,
+        "brier": 0.12476912638648925,
+        "log_loss": 0.4031030257270407,
+        "ece": 0.009752208064005195,
+        "mean_pred": 0.17790780855952945,
+        "click_rate": 0.17455770850884583
+      }
+    },
+    "hgb_0": {
+      "valid_select_raw": {
+        "n": 23740,
+        "clicks": 4144,
+        "brier": 0.12448718285602356,
+        "log_loss": 0.4026412235164705,
+        "ece": 0.005847775573414525,
+        "mean_pred": 0.17523543343115885,
+        "click_rate": 0.17455770850884583
+      },
+      "valid_select_platt": {
+        "n": 23740,
+        "clicks": 4144,
+        "brier": 0.12446320008879815,
+        "log_loss": 0.4025269673456252,
+        "ece": 0.004605653633805276,
+        "mean_pred": 0.17792785394349964,
+        "click_rate": 0.17455770850884583
+      }
+    }
+  },
+  "total_train_s": 23.351838583126664
+}

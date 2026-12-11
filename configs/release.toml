@@ -1,0 +1,22 @@
+[release]
+stable = "v1"                      # production rule: text_sim order
+candidate = "v2f"                  # logistic model with the optimized runtime
+replay_end_minute = 60             # rehearsal uses the replay before the composition change
+window_s = 600                     # 2 rps on replay: 10 min ~ 1200 requests; 1 min would hold 120
+min_window_requests = 1000
+min_version_requests = 250         # per version in the window, below -> insufficient_data, not success
+max_error_rate = 0.01              # 5xx and fallback answers of the version
+max_p95_ms = 50.0
+consecutive_windows = 2
+shadow_windows = 1
+canary_shares = [0.25, 0.5, 1.0]
+clean_windows_per_step = 2         # on the last share one clean window completes the rollout
+recovery_windows = 2               # after a rollback the stable version must pass this many windows
+assignment_salt = "search-ranker-2026"
+
+[scenario.healthy]
+
+[scenario.fault]
+# technical failure of the candidate replica: share of its requests end in 5xx
+candidate_error_rate = 0.05
+start_minute = 25

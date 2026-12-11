@@ -1,0 +1,14 @@
+window,signal,value,detail
+0,drift_candidate,0.31577104088238234,{'psi_category': 0.316}
+1,drift_confirmed,0.3288822476342301,{'psi_category': 0.329}
+2,drift_confirmed,0.2868505292059003,{'psi_category': 0.287}
+3,error_rate,0.2837055417700579,422=343 5xx=0 by_client={'ios': 343}
+3,drift_confirmed,0.30527410764383817,"{'psi_category': 0.305, 'psi_top1_score': 0.107}"
+4,drift_confirmed,0.3643378765202812,{'psi_category': 0.364}
+5,drift_confirmed,0.2993488981703918,{'psi_category': 0.299}
+6,drift_confirmed,0.46275975172037426,"{'psi_category': 0.463, 'psi_query_freq': 0.293, 'psi_top1_score': 0.217}"
+7,drift_confirmed,0.3962318624505238,"{'psi_category': 0.396, 'psi_query_freq': 0.351, 'psi_top1_score': 0.176}"
+8,drift_confirmed,0.4238697601662784,"{'psi_category': 0.424, 'psi_query_freq': 0.272, 'psi_top1_score': 0.24}"
+9,drift_confirmed,0.3575781782016146,"{'psi_category': 0.358, 'psi_query_freq': 0.27, 'psi_top1_score': 0.182}"
+10,drift_confirmed,0.3732602012349173,"{'psi_category': 0.373, 'psi_query_freq': 0.266, 'psi_top1_score': 0.203}"
+11,drift_confirmed,0.3824861985074686,"{'psi_category': 0.382, 'psi_query_freq': 0.293, 'psi_top1_score': 0.233}"

@@ -1,0 +1,19 @@
+{
+  "active": "v2f",
+  "previous": null,
+  "candidate": "v3",
+  "history": [
+    {
+      "at": null,
+      "action": "set_active",
+      "version": "v2f",
+      "reason": "serving before retrain"
+    },
+    {
+      "at": null,
+      "action": "start_candidate",
+      "version": "v3",
+      "reason": "passed offline and service gates -> shadow"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "profile": "smoke",
+  "code_version": "dcb9e20260dd7901",
+  "git_head": "72c018e-dirty",
+  "data_checksums": {
+    "items.parquet": "2f1381a67392c5eca75b2cfbfbe8d4b469fa75157ef8e4def642b0e1a863c8a4",
+    "queries.parquet": "efc11eabbede41daad58248b8ba89746d56b452318be6c550c07aeea33f80216",
+    "candidates.parquet": "b493ab8b4e98a187ff5b2fc18492b4009201fc970e6e515707f268102614b2c3",
+    "impressions.parquet": "8056cd058531638b418e84b0ed4ed7e442d23012b884c84a62bb7015bda45f65",
+    "clicks.parquet": "a0514b8ccc683d159691ce4398a09e29825ba865c952953d07ad9543acc1943b",
+    "hidden/relevance.parquet": "40a09489d13fa6a9cf95d2cdd1ec1d3aa9de94aa83ed1fcce96c87dd049cf763",
+    "hidden/items.parquet": "5df0d5f4c955a034290ff7a4cdfef0859883fb5cbed4a9bb5867161e6be25b61",
+    "hidden/categories.parquet": "e9750faaae791e050163e0b8014868113f4553f683c0de8560be75bdb44f1238",
+    "hidden/queries.parquet": "6e4a293bd24b7d435ff3a2c8806cb18258bf88b0f07896dfc8fd9b77bafb2b8e",
+    "hidden/views.parquet": "abc63e99dd68cc9fc4aa53c1ef8579487e56979c5f71bc96d5d0988e9c4f6991"
+  },
+  "seconds": {
+    "data.generate": 2.6,
+    "src.train": 6.8,
+    "src.evaluate": 1.9,
+    "src.benchmark --quick": 23.0,
+    "src.release --scenario healthy": 8.1,
+    "src.release --scenario fault": 7.9,
+    "src.replay": 13.7,
+    "src.monitor": 2.3,
+    "src.retrain": 5.6,
+    "src.report": 0.4
+  }
+}

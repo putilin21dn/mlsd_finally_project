@@ -1,0 +1,103 @@
+{
+  "windows": {
+    "train": [
+      0,
+      345600
+    ],
+    "calib": [
+      345600,
+      432000
+    ],
+    "check": [
+      432000,
+      518400
+    ]
+  },
+  "rows": {
+    "train": 6320,
+    "train_clicks": 1065,
+    "calib": 1580,
+    "check": 1460,
+    "check_clicks": 236,
+    "immature_excluded": {
+      "train": 80,
+      "calib": 20,
+      "check": 140
+    }
+  },
+  "evaluated_on": "replay queries 14400 x 500, hidden relevance (simulation only)",
+  "ndcg": {
+    "all": {
+      "diff": -0.02356664238771808,
+      "ci_low": -0.024356055919100877,
+      "ci_high": -0.022796847025134574,
+      "n_queries": 14400,
+      "reps": 1000,
+      "candidate": 0.8484467531969517,
+      "current": 0.8720133955846697
+    },
+    "rare_or_unseen": {
+      "diff": -0.008147753845232876,
+      "ci_low": -0.008900186181345485,
+      "ci_high": -0.007386435265937215,
+      "n_queries": 8593,
+      "reps": 1000,
+      "candidate": 0.8522874788652142,
+      "current": 0.8604352327104471
+    },
+    "head": {
+      "diff": -0.06161773567341758,
+      "ci_low": -0.06337603208812755,
+      "ci_high": -0.059898963117172105,
+      "n_queries": 3673,
+      "reps": 1000,
+      "candidate": 0.8285119881517099,
+      "current": 0.8901297238251275
+    },
+    "new_category": {
+      "diff": -0.0026593285829762,
+      "ci_low": -0.006231671247872852,
+      "ci_high": 0.0007490374324897771,
+      "n_queries": 167,
+      "reps": 1000,
+      "candidate": 0.7949020016630484,
+      "current": 0.797561330246025
+    }
+  },
+  "calibration": {
+    "n": 1460,
+    "clicks": 236,
+    "brier": 0.1194173637145502,
+    "log_loss": 0.3895173728109472,
+    "ece": 0.016500890623699957,
+    "mean_pred": 0.1589475926041315,
+    "click_rate": 0.16164383561643836
+  },
+  "model_call": {
+    "n": 200,
+    "median_ms": 0.0664585,
+    "p95_ms": 0.07154614999999999,
+    "max_ms": 0.091041
+  },
+  "replay_p95_ms": 0.6143,
+  "knows_new_category": false,
+  "failed_checks": [
+    "ndcg_non_inferiority",
+    "slice_drop"
+  ],
+  "decision": "keep v2f: failed ['ndcg_non_inferiority', 'slice_drop']",
+  "registry": {
+    "active": "v2f",
+    "previous": null,
+    "candidate": null,
+    "history": [
+      {
+        "at": null,
+        "action": "set_active",
+        "version": "v2f",
+        "reason": "serving before retrain"
+      }
+    ]
+  },
+  "seconds": 4.228203707374632
+}

@@ -1,0 +1,35 @@
+{
+  "opened_after": "selection.json",
+  "test_queries": 80,
+  "test_candidates": 40000,
+  "relevant_candidates_rel_ge_0_5": 2742,
+  "test_impressions_mature": 1460,
+  "test_impressions_immature_excluded": 140,
+  "test_clicks": 236,
+  "slice_sizes": {
+    "all": 80,
+    "rare_query": 39,
+    "head_query": 41,
+    "low_match": 12
+  },
+  "calibration": {
+    "hgb_1_raw": {
+      "n": 1460,
+      "clicks": 236,
+      "brier": 0.12510150626343933,
+      "log_loss": 0.41185319527608766,
+      "ece": 0.03977478889199329,
+      "mean_pred": 0.1646726566928972,
+      "click_rate": 0.16164383561643836
+    },
+    "hgb_1_platt": {
+      "n": 1460,
+      "clicks": 236,
+      "brier": 0.12218371749368634,
+      "log_loss": 0.39827594065245664,
+      "ece": 0.02116333902764679,
+      "mean_pred": 0.1596662994080902,
+      "click_rate": 0.16164383561643836
+    }
+  }
+}

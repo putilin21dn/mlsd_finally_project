@@ -1,0 +1,25 @@
+{
+  "chosen_name": "logistic",
+  "chosen_version": "v2",
+  "production_version": "v1",
+  "rule": "max valid NDCG@10, then lowest complexity within tie_tolerance and model_call_budget_ms",
+  "best_valid_ndcg10": 0.8797589003352757,
+  "compare_on_test": {
+    "rule": "v1",
+    "logistic": "v2",
+    "hgb_0": "hgb"
+  },
+  "calibration_models": [
+    "logistic",
+    "hgb_0"
+  ],
+  "optimize": {
+    "method": "folded_linear",
+    "before": "v2",
+    "after": "v2f",
+    "max_abs_logit_diff": 1.3322676295501878e-15,
+    "limit": 1e-09,
+    "quality_ok": true
+  },
+  "serving_version": "v2f"
+}
